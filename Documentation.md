@@ -1,0 +1,23 @@
+# Wasspord.cs
+## private static Dictionary<Account, string> Accounts
+Contains website location and username (as a 2 parts of a key) and password (as a value).
+## private struct Account
+Used to combine the website location and username into a singular key for the above dictionary.
+## public static void AddAccount(string where, string username, string password)
+Adds an account to the Account dictionary containing the website location, username, and password. If a duplicate account exists, it does not insert it into the dictionary.
+## public static void UpdatePassword(string where, string username, string password)
+Updates an account's password in the Account dictionary by looking for its key, website location and username. If the account doesn't exist, it does nothing.
+## public static void DeleteAccount(string where, string username)
+Deletes an account in the Account dictionary by looking for its key, website location and username. If the account doesn't exist, it does nothing.
+## public static void Save(string location, string filename)
+Saves information from Account dictionary in a readable way for Load() to a specified file in a specified location. The two part key and value are divided by |'s in the saved file. Can support other files than just .Wasspord if it was altered to do so via the GUI for saving/loading.
+## public static void Load(string location, string filename)
+Clears the dictionary to prevent duplicate errors, and then loads from a previously saved file containing the account dictionary, reading through the file and adding the two part key of website location and username and its value of password between the |'s. Can support other files than just .Wasspord if it was altered to do so via the GUI for saving/loading.
+## public static string Display()
+Returns every entry in Account dictionary, decrypting the password for display via the Decrypt function, which is documented below.
+## private static string Encrypt(string password)
+Encrypts a password to a Base64 string. Can be decrypted by Decrypt.
+## private static string Decrypt(string password)
+Decrypts a password form a Base64 string to a UTF-8 standard string.
+## public static string GeneratePassword()
+Returns a generated password by randomly appending letters from const string characters to a StringBuilder up to 16 times. 16 characters with random characters while isn't easy to remember, tends to be optimally better for account security. Display via GUI in the program.
