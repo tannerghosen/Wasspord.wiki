@@ -3,6 +3,8 @@
 Contains website location and username (as a 2 parts of a key) and password (as a value).
 ## private struct Account
 Used to combine the website location and username into a singular key for the above dictionary.
+## private static string Key, private static byte[] Bytes
+Used for Key and IV when encrypting and decrypting passwords via AES.
 ## public static void AddAccount(string where, string username, string password)
 Adds an account to the Account dictionary containing the website location, username, and password. If a duplicate account exists, it does not insert it into the dictionary.
 ## public static void UpdatePassword(string where, string username, string password)
@@ -16,8 +18,8 @@ Clears the dictionary to prevent duplicate errors, and then loads from a previou
 ## public static string Display()
 Returns every entry in Account dictionary, decrypting the password for display via the Decrypt function, which is documented below.
 ## private static string Encrypt(string password)
-Encrypts a password to a Base64 string. Can be decrypted by Decrypt.
+Encrypts a password to a Base64 string using a IV and Key. Can be decrypted by Decrypt.
 ## private static string Decrypt(string password)
-Decrypts a password form a Base64 string to a UTF-8 standard string.
+Decrypts a password form a Base64 string to a UTF-8 standard string by using aforementioned IV and Key.
 ## public static string GeneratePassword()
-Returns a generated password by randomly appending letters from const string characters to a StringBuilder up to 16 times. 16 characters with random characters while isn't easy to remember, tends to be optimally better for account security. Display via GUI in the program.
+Returns a generated password by randomly appending letters from const string characters to a StringBuilder 16 times. 16 characters with random characters while isn't easy to remember, tends to be optimally better for account security. Displayed via the GUI in the program.
