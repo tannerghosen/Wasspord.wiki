@@ -24,4 +24,4 @@ Decrypts a password form a Base64 string to a UTF-8 standard string by using afo
 ## public static string GeneratePassword()
 Returns a generated password by randomly appending letters from const string characters to a StringBuilder 16 times. 16 characters with random characters while isn't easy to remember, tends to be optimally better for account security. Displayed via the GUI in the program.
 ## public static void Reset()
-Resets the Account dictionary. Used when making a New file.
+Resets the Account dictionary. Used when making a New file and when a file is being Loaded via Load.
