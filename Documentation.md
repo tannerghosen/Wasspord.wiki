@@ -17,9 +17,9 @@ Saves information from Account dictionary in a readable way for Load() to a spec
 Clears the dictionary to prevent duplicate errors, and then loads from a previously saved file containing the account dictionary, reading through the file and adding the two part key of website location and username and its value of password between the |'s. Can support other files than just .Wasspord if it was altered to do so via the GUI for saving/loading.
 ## public static string Display()
 Returns every entry in Account dictionary, decrypting the password for display via the Decrypt function, which is documented below.
-## private static string Encrypt(string password)
+## public static string Encrypt(string password)
 Encrypts a password to a Base64 string using a IV and Key. Can be decrypted by Decrypt.
-## private static string Decrypt(string password)
+## public static string Decrypt(string password)
 Decrypts a password form a Base64 string to a UTF-8 standard string by using aforementioned IV and Key.
 ## public static string GeneratePassword()
 Returns a generated password by randomly appending letters from const string characters to a StringBuilder 16 times. 16 characters with random characters while isn't easy to remember, tends to be optimally better for account security. Displayed via the GUI in the program.
