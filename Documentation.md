@@ -23,5 +23,5 @@ Encrypts a password to a Base64 string using a IV and Key. Can be decrypted by D
 Decrypts a password form a Base64 string to a UTF-8 standard string by using aforementioned IV and Key.
 ### public static string GeneratePassword(int attempt)
 Returns a generated password by randomly appending letters from const string characters to a StringBuilder 16 times. 16 characters with random characters while isn't easy to remember, tends to be optimally better for account security. Displayed via the GUI in the program. The program aims to give you a unique password, and will recursively call itself up to a specific point by passing what attempt it's on as a parameter. The program will only try to give you a unique password on the first 10 attempts, afterwards to prevent program slowdown it will begrudgingly give a password used before.
-## public static void Reset()
+### public static void Reset()
 Resets the Account dictionary. Used when making a New file and when a file is being Loaded via Load.
